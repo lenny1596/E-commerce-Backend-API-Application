@@ -13,5 +13,7 @@ const controller = new ProductController();
 router.get("/", controller.getAllProducts);
 router.get("/:id", controller.getProduct);
 
+router.post("/", controller.createProduct);
+
 // 4. export router
 export default router;
