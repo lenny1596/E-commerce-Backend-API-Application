@@ -17,13 +17,14 @@ export default class ProductModel {
   }
 
   static add(product) {
+    const { name, description, imageUrl, category, sizes, price } = product;
     const newProduct = new ProductModel(
-      product.name,
-      product.description,
-      product.imageUrl,
-      product.category,
-      product.sizes,
-      product.price,
+      name,
+      description,
+      imageUrl,
+      category,
+      sizes,
+      price,
     );
 
     products.push(newProduct);

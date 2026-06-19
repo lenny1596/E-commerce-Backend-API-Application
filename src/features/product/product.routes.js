@@ -2,6 +2,7 @@
 // 1. import express
 import express from "express";
 import ProductController from "./product.controller.js";
+import fileUploadMiddleware from "../../middlewares/fileUpload.middleware.js";
 
 // 2. initialize express router
 const router = express.Router();
@@ -13,7 +14,11 @@ const controller = new ProductController();
 router.get("/", controller.getAllProducts);
 router.get("/:id", controller.getProduct);
 
-router.post("/", controller.createProduct);
+router.post(
+  "/",
+  fileUploadMiddleware.single("image"),
+  controller.createProduct,
+);
 
 // 4. export router
 export default router;
