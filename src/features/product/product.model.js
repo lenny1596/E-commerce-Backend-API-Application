@@ -16,6 +16,10 @@ export default class ProductModel {
     return products;
   }
 
+  static get(id) {
+    return products.find((product) => product.id === id);
+  }
+
   static add(product) {
     const { name, description, imageUrl, category, sizes, price } = product;
     const newProduct = new ProductModel(
@@ -29,6 +33,15 @@ export default class ProductModel {
 
     products.push(newProduct);
     return newProduct;
+  }
+
+  static filter(minPrice, maxPrice) {
+    return products.filter((product) => {
+      return (
+        (!minPrice || product.price >= minPrice) &&
+        (!maxPrice || product.price <= maxPrice)
+      );
+    });
   }
 }
 

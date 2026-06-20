@@ -3,7 +3,15 @@ import ProductModel from "./product.model.js";
 
 export default class ProductController {
   // methods
-  getProduct(req, res) {}
+  getProduct(req, res) {
+    const { id } = req.params;
+    const product = ProductModel.get(id);
+    if (product) {
+      res.status(200).json(product);
+    } else {
+      res.status(404).json({ error: "Product not found" });
+    }
+  }
 
   getAllProducts(req, res) {
     const products = ProductModel.getAll();
@@ -13,8 +21,6 @@ export default class ProductController {
       res.status(404).json({ error: "Products not found" });
     }
   }
-
-  rateProduct(req, res) {}
 
   createProduct(req, res) {
     const { name, description, category, sizes, price } = req.body;
@@ -36,7 +42,19 @@ export default class ProductController {
     }
   }
 
+  rateProduct(req, res) {}
+
   updateProduct(req, res) {}
+
+  filterProducts(req, res) {
+    const { minPrice, maxPrice } = req.query;
+    const filteredProducts = ProductModel.filter(minPrice, maxPrice);
+    if (filteredProducts) {
+      res.status(200).json(filteredProducts);
+    } else {
+      res.status(404).json({ error: "Products not found" });
+    }
+  }
 
   deleteProduct(req, res) {}
 }

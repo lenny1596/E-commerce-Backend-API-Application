@@ -12,6 +12,8 @@ const controller = new ProductController();
 
 // 3. define routes for (after) /api/products
 router.get("/", controller.getAllProducts);
+router.get("/filter", controller.filterProducts);
+
 router.get("/:id", controller.getProduct);
 
 router.post(
