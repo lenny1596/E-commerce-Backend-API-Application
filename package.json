@@ -21,6 +21,7 @@
   "type": "module",
   "dependencies": {
     "express": "^5.2.1",
+    "express-validator": "^7.3.2",
     "multer": "^2.2.0"
   }
 }
