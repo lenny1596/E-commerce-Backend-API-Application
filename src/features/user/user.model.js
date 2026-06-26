@@ -1,5 +1,8 @@
-export class UserModel {
+import crypto from "crypto";
+
+export default class UserModel {
   constructor(name, email, password, role) {
+    this.id = crypto.randomUUID();
     this.name = name;
     this.email = email;
     this.password = password;
@@ -20,18 +23,5 @@ export class UserModel {
   }
 }
 
-// initial data
-const users = [
-  {
-    name: "John Doe",
-    email: "john@example.com",
-    password: "password123",
-    role: "admin",
-  },
-  {
-    name: "Jane Doe",
-    email: "jane@example.com",
-    password: "password123",
-    role: "customer",
-  },
-];
+// in-memory database
+const users = [];
