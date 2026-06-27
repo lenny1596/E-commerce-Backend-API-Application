@@ -21,6 +21,10 @@ export default class UserModel {
       (user) => user.email === email && user.password === password,
     );
   }
+
+  static getAllUsers() {
+    return users;
+  }
 }
 
 // in-memory database
