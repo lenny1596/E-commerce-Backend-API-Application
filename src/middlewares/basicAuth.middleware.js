@@ -32,6 +32,6 @@ export const basicAuth = (req, res, next) => {
   if (user) {
     next();
   } else {
-    res.status(401).send("Incorrect credentials");
+    return res.status(401).send("Incorrect credentials");
   }
 };

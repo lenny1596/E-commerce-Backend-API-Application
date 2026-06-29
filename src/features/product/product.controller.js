@@ -7,18 +7,18 @@ export default class ProductController {
     const { id } = req.params;
     const product = ProductModel.get(id);
     if (product) {
-      res.status(200).json(product);
+      return res.status(200).json(product);
     } else {
-      res.status(404).json({ error: "Product not found" });
+      return res.status(404).json({ error: "Product not found" });
     }
   }
 
   getAllProducts(req, res) {
     const products = ProductModel.getAll();
     if (products) {
-      res.status(200).json(products);
+      return res.status(200).json(products);
     } else {
-      res.status(404).json({ error: "Products not found" });
+      return res.status(404).json({ error: "Products not found" });
     }
   }
 
@@ -36,9 +36,9 @@ export default class ProductController {
     const newProduct = ProductModel.add(product);
 
     if (newProduct) {
-      res.status(201).json(newProduct);
+      return res.status(201).json(newProduct);
     } else {
-      res.status(500).json({ error: "Error creating product" });
+      return res.status(500).json({ error: "Error creating product" });
     }
   }
 
@@ -50,9 +50,9 @@ export default class ProductController {
     const { minPrice, maxPrice } = req.query;
     const filteredProducts = ProductModel.filter(minPrice, maxPrice);
     if (filteredProducts) {
-      res.status(200).json(filteredProducts);
+      return res.status(200).json(filteredProducts);
     } else {
-      res.status(404).json({ error: "Products not found" });
+      return res.status(404).json({ error: "Products not found" });
     }
   }
 
