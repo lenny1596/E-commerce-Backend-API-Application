@@ -1,5 +1,9 @@
 // global modules
 import express from "express";
+import dotenv from "dotenv";
+
+// load environment variables
+dotenv.config();
 
 // local modules
 import productRouter from "./src/features/product/product.routes.js";
