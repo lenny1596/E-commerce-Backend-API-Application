@@ -42,7 +42,15 @@ export default class ProductController {
     }
   }
 
-  rateProduct(req, res) {}
+  rateProduct(req, res) {
+    const { userId, rating, productId } = req.body;
+    const result = ProductModel.rate(userId, productId, rating);
+    if (result.success) {
+      return res.status(200).json({ message: "Rating added" });
+    } else {
+      return res.status(400).json({ error: result.error });
+    }
+  }
 
   updateProduct(req, res) {}
 

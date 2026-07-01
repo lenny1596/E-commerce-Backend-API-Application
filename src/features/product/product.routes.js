@@ -22,5 +22,7 @@ router.post(
   controller.createProduct,
 );
 
+router.post("/rate", controller.rateProduct);
+
 // 4. export router
 export default router;
