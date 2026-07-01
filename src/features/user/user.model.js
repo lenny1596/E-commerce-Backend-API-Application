@@ -25,6 +25,10 @@ export default class UserModel {
   static getAllUsers() {
     return users;
   }
+
+  static getUser(id) {
+    return users.find((user) => user.id === id);
+  }
 }
 
 // in-memory database

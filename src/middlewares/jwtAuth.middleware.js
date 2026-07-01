@@ -2,10 +2,15 @@ import jwt from "jsonwebtoken";
 
 export const jwtAuth = (req, res, next) => {
   // read token from header
-  const token = req.headers["authorization"];
+  const authHeader = req.headers["authorization"];
 
   // throw error if there is no token
-  if (!token) return res.status(401).json({ error: "Unauthorized. No token" });
+  if (!authHeader) {
+    return res.status(401).json({ error: "Unauthorized. No token" });
+  }
+
+  // extract token
+  const token = authHeader.replace("Bearer ", "");
 
   // verify token
   try {
@@ -14,10 +19,11 @@ export const jwtAuth = (req, res, next) => {
     });
 
     console.log(payload);
+    req.user = payload;
   } catch (error) {
     // throw error if token is invalid
+    console.log(error);
     return res.status(401).json({ error: "Unauthorized. Invalid token" });
-    console.error(error);
   }
 
   // call next
