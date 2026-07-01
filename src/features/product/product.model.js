@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import UserModel from "../user/user.model.js";
 
 export default class ProductModel {
   constructor(name, description, imageUrl, category, sizes, price) {
@@ -42,6 +43,31 @@ export default class ProductModel {
         (!maxPrice || product.price <= maxPrice)
       );
     });
+  }
+
+  static rate(userId, productId, rating) {
+    // check if userId and productId are valid
+    const user = UserModel.getUser(userId);
+    if (!user) return { success: false, error: "User not found" };
+
+    const product = ProductModel.get(productId);
+    if (!product) return { success: false, error: "Product not found" };
+
+    // check if there is rating, else add new rating array and push rating
+    if (!product.ratings) {
+      product.ratings = [];
+      product.ratings.push({ userId: userId, rating: rating });
+    } else {
+      // check if rating already exists, update rating
+      const existingRating = product.ratings.find((r) => r.userId === userId);
+      if (existingRating) {
+        existingRating.rating = rating;
+      } else {
+        product.ratings.push({ userId: userId, rating: rating });
+      }
+    }
+
+    return { success: true };
   }
 }
 
