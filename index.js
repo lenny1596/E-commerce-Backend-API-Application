@@ -1,6 +1,7 @@
 // global modules
 import express from "express";
 import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
 
 // load environment variables
 dotenv.config();
@@ -16,6 +17,7 @@ const app = express();
 // middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // redirect to routers
 app.use("/api/products", jwtAuth, productRouter);

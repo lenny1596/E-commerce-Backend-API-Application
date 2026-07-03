@@ -1,16 +1,13 @@
 import jwt from "jsonwebtoken";
 
 export const jwtAuth = (req, res, next) => {
-  // read token from header
-  const authHeader = req.headers["authorization"];
+  // fetch token
+  const token = req.cookies?.token;
 
   // throw error if there is no token
-  if (!authHeader) {
+  if (!token) {
     return res.status(401).json({ error: "Unauthorized. No token" });
   }
-
-  // extract token
-  const token = authHeader.replace("Bearer ", "");
 
   // verify token
   try {

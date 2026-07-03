@@ -1,4 +1,4 @@
-import crypto from "crypto";
+import crypto from "node:crypto";
 import UserModel from "../user/user.model.js";
 
 export default class ProductModel {

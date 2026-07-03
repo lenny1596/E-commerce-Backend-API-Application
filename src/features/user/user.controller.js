@@ -38,10 +38,15 @@ export default class UserController {
       },
     );
 
-    return res.status(200).json({
-      success: true,
-      message: "Login successful",
-      token: token,
-    });
+    return res
+      .cookie("token", token, {
+        httpOnly: true,
+        maxAge: 24 * 60 * 60 * 1000,
+      })
+      .status(200)
+      .json({
+        success: true,
+        message: "Login successful",
+      });
   }
 }
