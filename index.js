@@ -9,8 +9,9 @@ dotenv.config();
 // local modules
 import productRouter from "./src/features/product/product.routes.js";
 import userRouter from "./src/features/user/user.routes.js";
-// import { basicAuth } from "./src/middlewares/basicAuth.middleware.js";
+import cartRouter from "./src/features/cart/cart.routes.js";
 import { jwtAuth } from "./src/middlewares/jwtAuth.middleware.js";
+// import { basicAuth } from "./src/middlewares/basicAuth.middleware.js";
 
 const app = express();
 
@@ -20,8 +21,9 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 // redirect to routers
-app.use("/api/products", jwtAuth, productRouter);
 app.use("/api/users", userRouter);
+app.use("/api/products", jwtAuth, productRouter);
+app.use("/api/cart", jwtAuth, cartRouter);
 
 // test route
 app.get("/", (req, res) => {
