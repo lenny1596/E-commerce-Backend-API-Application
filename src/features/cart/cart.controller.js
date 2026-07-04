@@ -4,7 +4,13 @@ import ProductModel from "../product/product.model.js";
 export default class CartController {
   addToCart(req, res) {
     const userId = req.user.id;
+
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized user" });
+    }
+
     const { productId, quantity } = req.body;
+
     const cartItem = CartModel.addItem(userId, productId, quantity);
 
     if (cartItem) {
@@ -21,6 +27,11 @@ export default class CartController {
 
   getCart(req, res) {
     const userId = req.user.id;
+
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized user" });
+    }
+
     const items = CartModel.getAll(userId);
 
     if (items.length === 0) {
@@ -30,6 +41,7 @@ export default class CartController {
     const cartItems = items.map((item) => {
       const product = ProductModel.get(item.productId);
       return {
+        id: item.id,
         productId: item.productId,
         product: product
           ? {
@@ -43,5 +55,22 @@ export default class CartController {
     });
 
     return res.status(200).json({ items: cartItems });
+  }
+
+  deleteItem(req, res) {
+    const userId = req.user.id;
+
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized user" });
+    }
+
+    const { id } = req.params;
+
+    const result = CartModel.delete(id, userId);
+    if (result) {
+      return res.status(200).json({ message: "Item deleted from cart" });
+    } else {
+      return res.status(404).json({ error: "Item not found in cart" });
+    }
   }
 }

@@ -29,6 +29,19 @@ export default class CartModel {
   static getAll(userId) {
     return cart.filter((item) => item.userId === userId);
   }
+
+  static delete(id, userId) {
+    const index = cart.findIndex(
+      (item) => item.id === id && item.userId === userId,
+    );
+
+    if (index === -1) {
+      return false;
+    } else {
+      cart.splice(index, 1);
+      return true;
+    }
+  }
 }
 
 // in-memory db for cart
