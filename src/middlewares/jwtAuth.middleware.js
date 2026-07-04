@@ -15,7 +15,6 @@ export const jwtAuth = (req, res, next) => {
       algorithms: ["HS256"],
     });
 
-    console.log(payload);
     req.user = payload;
   } catch (error) {
     // throw error if token is invalid
