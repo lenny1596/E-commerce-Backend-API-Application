@@ -43,7 +43,13 @@ export default class ProductController {
   }
 
   rateProduct(req, res) {
-    const { userId, rating, productId } = req.body;
+    const userId = req.user.id;
+
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized user" });
+    }
+    
+    const { rating, productId } = req.body;
     const result = ProductModel.rate(userId, productId, rating);
     if (result.success) {
       return res.status(200).json({ message: "Rating added" });
