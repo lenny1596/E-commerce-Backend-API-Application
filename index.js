@@ -2,6 +2,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
+import swagger from "swagger-ui-express";
 
 // load environment variables
 dotenv.config();
@@ -12,6 +13,7 @@ import userRouter from "./src/features/user/user.routes.js";
 import cartRouter from "./src/features/cart/cart.routes.js";
 import { jwtAuth } from "./src/middlewares/jwtAuth.middleware.js";
 // import { basicAuth } from "./src/middlewares/basicAuth.middleware.js";
+import apiDocs from "./swagger.json" with { type: "json" };
 
 const app = express();
 
@@ -29,6 +31,9 @@ app.use("/api/cart", jwtAuth, cartRouter);
 app.get("/", (req, res) => {
   res.send("Hello from Express!");
 });
+
+// swagger docs
+app.use("/api-docs", swagger.serve, swagger.setup(apiDocs));
 
 // listen
 const PORT = 5000;

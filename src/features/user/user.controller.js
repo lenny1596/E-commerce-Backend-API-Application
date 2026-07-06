@@ -13,7 +13,7 @@ export default class UserController {
     if (user) {
       return res.status(201).json({
         success: true,
-        message: "Registration successful",
+        message: "Registered successfully",
       });
     } else {
       return res.status(400).json({
@@ -31,7 +31,7 @@ export default class UserController {
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Login failed. Please check your credentials.",
       });
     } else {
       // create token
@@ -52,7 +52,7 @@ export default class UserController {
         .status(200)
         .json({
           success: true,
-          message: "Login successful",
+          message: "Logged in successfully",
         });
     }
   }
