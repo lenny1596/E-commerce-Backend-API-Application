@@ -38,21 +38,18 @@ export default class ProductController {
     if (newProduct) {
       return res.status(201).json(newProduct);
     } else {
-      return res.status(500).json({ error: "Error creating product" });
+      return res
+        .status(500)
+        .json({ error: "Internal server error. Please try again." });
     }
   }
 
   rateProduct(req, res) {
     const userId = req.user.id;
-
-    if (!userId) {
-      return res.status(401).json({ error: "Unauthorized user" });
-    }
-    
     const { rating, productId } = req.body;
     const result = ProductModel.rate(userId, productId, rating);
     if (result.success) {
-      return res.status(200).json({ message: "Rating added" });
+      return res.status(200).json({ message: "Successfully rated product" });
     } else {
       return res.status(400).json({ error: result.error });
     }

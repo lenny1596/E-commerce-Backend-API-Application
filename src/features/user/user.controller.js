@@ -48,6 +48,8 @@ export default class UserController {
         .cookie("token", token, {
           httpOnly: true,
           maxAge: 24 * 60 * 60 * 1000,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "strict",
         })
         .status(200)
         .json({

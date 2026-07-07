@@ -7,7 +7,7 @@ const router = express.Router();
 
 // routes
 router.get("/", controller.getCart);
-router.post("/add", controller.addToCart);
+router.post("/", controller.addToCart);
 router.delete("/delete/:id", controller.deleteItem);
 
 export default router;
