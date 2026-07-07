@@ -5,10 +5,18 @@
     "description": "A simple E-commerce Backend API Application",
     "title": "E-commerce Backend API Application"
   },
-  "host": "http://localhost:5000",
+  "host": "localhost:5000",
+  "securityDefinitions": {
+    "JWT": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header"
+    }
+  },
   "paths": {
     "/api/users/register": {
       "post": {
+        "tags": ["Users"],
         "summary": "Register",
         "description": "Register a new user",
         "parameters": [
@@ -44,6 +52,7 @@
     },
     "/api/users/login": {
       "post": {
+        "tags": ["Users"],
         "summary": "Login",
         "description": "Login a user",
         "parameters": [
@@ -70,6 +79,308 @@
           },
           "401": {
             "description": "Login failed. Please check your credentials."
+          }
+        }
+      }
+    },
+    "/api/products": {
+      "get": {
+        "tags": ["Products"],
+        "summary": "Get all products",
+        "description": "Get a list of all available products",
+        "security": [
+          {
+            "JWT": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved products"
+          },
+          "401": {
+            "description": "Unauthorized. Please log in to view products."
+          },
+          "404": {
+            "description": "Products not found"
+          }
+        }
+      },
+      "post": {
+        "tags": ["Products"],
+        "summary": "Add a new product",
+        "description": "Add a new product to the catalog",
+        "security": [
+          {
+            "JWT": {}
+          }
+        ],
+        "parameters": [
+          {
+            "in": "formData",
+            "name": "name",
+            "description": "Name of the product",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "formData",
+            "name": "description",
+            "description": "Description of the product",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "formData",
+            "name": "image",
+            "description": "Image of the product",
+            "required": true,
+            "type": "file"
+          },
+          {
+            "in": "formData",
+            "name": "category",
+            "description": "Category of the product",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "formData",
+            "name": "sizes",
+            "description": "Sizes of the product",
+            "required": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "formData",
+            "name": "price",
+            "description": "Price of the product",
+            "required": true,
+            "type": "number"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Product added successfully"
+          },
+          "401": {
+            "description": "Unauthorized. Please log in to add a product."
+          },
+          "500": {
+            "description": "Internal server error. Please try again."
+          }
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "tags": ["Products"],
+        "summary": "Get a single product",
+        "description": "Get details of a specific product",
+        "security": [
+          {
+            "JWT": {}
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the product",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved product details"
+          },
+          "401": {
+            "description": "Unauthorized. Please log in to view product details."
+          },
+          "404": {
+            "description": "Product not found"
+          }
+        }
+      }
+    },
+    "/api/products/filter": {
+      "get": {
+        "tags": ["Products"],
+        "summary": "Filter products",
+        "description": "Filter products based on price range",
+        "security": [
+          {
+            "JWT": {}
+          }
+        ],
+        "parameters": [
+          {
+            "name": "minPrice",
+            "in": "query",
+            "description": "Minimum price",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "maxPrice",
+            "in": "query",
+            "description": "Maximum price",
+            "required": false,
+            "type": "number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully filtered products"
+          },
+          "401": {
+            "description": "Unauthorized. Please log in to filter products."
+          },
+          "404": {
+            "description": "Products not found"
+          }
+        }
+      }
+    },
+    "/api/products/rate": {
+      "post": {
+        "tags": ["Products"],
+        "summary": "Rate a product",
+        "description": "Rate a product",
+        "security": [
+          {
+            "JWT": {}
+          }
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Product rating details",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              "required": ["productId", "rating"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully rated product"
+          },
+          "401": {
+            "description": "Unauthorized. Please log in to rate a product."
+          },
+          "404": {
+            "description": "Product not found"
+          }
+        }
+      }
+    },
+    "/api/cart": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "Get cart",
+        "description": "Get cart items",
+        "security": [
+          {
+            "JWT": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved cart items"
+          },
+          "204": {
+            "description": "Cart is empty"
+          },
+          "401": {
+            "description": "Unauthorized. Please log in to view cart items."
+          }
+        }
+      },
+      "post": {
+        "tags": ["Cart"],
+        "summary": "Add to cart",
+        "description": "Add a product to the cart",
+        "security": [
+          {
+            "JWT": {}
+          }
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Product details",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 1
+                }
+              },
+              "required": ["productId", "quantity"]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Product added to cart successfully"
+          },
+          "401": {
+            "description": "Unauthorized. Please log in to add a product to the cart."
+          },
+          "400": {
+            "description": "Invalid request. Missing product ID or quantity is less than 1."
+          }
+        }
+      }
+    },
+    "/api/delete/{id}": {
+      "delete": {
+        "tags": ["Cart"],
+        "summary": "Delete from cart",
+        "description": "Delete a product from the cart",
+        "security": [
+          {
+            "JWT": {}
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the product",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product deleted from cart successfully"
+          },
+          "401": {
+            "description": "Unauthorized. Please log in to delete a product from the cart."
+          },
+          "404": {
+            "description": "Product not found in the cart"
           }
         }
       }
