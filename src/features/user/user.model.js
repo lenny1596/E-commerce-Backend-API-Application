@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import bcrypt from "bcrypt";
 
 export default class UserModel {
-  constructor(name, email, password, role) {
+  constructor(name, email, password, role = null) {
     this.id = crypto.randomUUID();
     this.name = name;
     this.email = email;
@@ -11,7 +11,7 @@ export default class UserModel {
   }
 
   // methods
-  static async register(name, email, password, role) {
+  static async register(name, email, password, role = null) {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const existingUser = users.find((user) => user.email === email);
