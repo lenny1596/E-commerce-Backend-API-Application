@@ -1,16 +1,23 @@
 {
-  "swagger": "2.0",
+  "openapi": "3.0.3",
   "info": {
     "version": "1.0.0",
     "description": "A simple E-commerce Backend API Application",
     "title": "E-commerce Backend API Application"
   },
-  "host": "localhost:5000",
-  "securityDefinitions": {
-    "JWT": {
-      "type": "apiKey",
-      "name": "Authorization",
-      "in": "header"
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local development server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "JWT": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header"
+      }
     }
   },
   "paths": {
@@ -19,30 +26,37 @@
         "tags": ["Users"],
         "summary": "Register",
         "description": "Register a new user",
-        "parameters": [
-          {
-            "in": "body",
-            "name": "body",
-            "description": "User details",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  }
                 },
-                "email": {
-                  "type": "string"
-                },
-                "password": {
-                  "type": "string"
-                }
+                "required": ["name", "email", "password"]
               }
             }
           }
-        ],
+        },
         "responses": {
           "201": {
-            "description": "Registered successfully"
+            "description": "Registered successfully",
+            "content": {
+              "application/json": {}
+            }
           },
           "400": {
             "description": "Registration failed. Please try again."
@@ -55,27 +69,31 @@
         "tags": ["Users"],
         "summary": "Login",
         "description": "Login a user",
-        "parameters": [
-          {
-            "in": "body",
-            "name": "body",
-            "description": "User credentials",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "email": {
-                  "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
                 },
-                "password": {
-                  "type": "string"
-                }
+                "required": ["email", "password"]
               }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
-            "description": "Logged in successfully"
+            "description": "Logged in successfully",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Login failed. Please check your credentials."
@@ -95,7 +113,10 @@
         ],
         "responses": {
           "200": {
-            "description": "Successfully retrieved products"
+            "description": "Successfully retrieved products",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Unauthorized. Please log in to view products."
@@ -114,56 +135,54 @@
             "JWT": {}
           }
         ],
-        "parameters": [
-          {
-            "in": "formData",
-            "name": "name",
-            "description": "Name of the product",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "formData",
-            "name": "description",
-            "description": "Description of the product",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "formData",
-            "name": "image",
-            "description": "Image of the product",
-            "required": true,
-            "type": "file"
-          },
-          {
-            "in": "formData",
-            "name": "category",
-            "description": "Category of the product",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "formData",
-            "name": "sizes",
-            "description": "Sizes of the product",
-            "required": true,
-            "type": "array",
-            "items": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "sizes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "price": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "name",
+                  "description",
+                  "image",
+                  "category",
+                  "sizes",
+                  "price"
+                ]
+              }
             }
-          },
-          {
-            "in": "formData",
-            "name": "price",
-            "description": "Price of the product",
-            "required": true,
-            "type": "number"
           }
-        ],
+        },
         "responses": {
           "201": {
-            "description": "Product added successfully"
+            "description": "Product added successfully",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Unauthorized. Please log in to add a product."
@@ -190,12 +209,17 @@
             "in": "path",
             "description": "ID of the product",
             "required": true,
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Successfully retrieved product details"
+            "description": "Successfully retrieved product details",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Unauthorized. Please log in to view product details."
@@ -222,19 +246,26 @@
             "in": "query",
             "description": "Minimum price",
             "required": false,
-            "type": "number"
+            "schema": {
+              "type": "number"
+            }
           },
           {
             "name": "maxPrice",
             "in": "query",
             "description": "Maximum price",
             "required": false,
-            "type": "number"
+            "schema": {
+              "type": "number"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Successfully filtered products"
+            "description": "Successfully filtered products",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Unauthorized. Please log in to filter products."
@@ -255,30 +286,33 @@
             "JWT": {}
           }
         ],
-        "parameters": [
-          {
-            "in": "body",
-            "name": "body",
-            "description": "Product rating details",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "productId": {
-                  "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "string"
+                  },
+                  "rating": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 5
+                  }
                 },
-                "rating": {
-                  "type": "number",
-                  "minimum": 1,
-                  "maximum": 5
-                }
-              },
-              "required": ["productId", "rating"]
+                "required": ["productId", "rating"]
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
-            "description": "Successfully rated product"
+            "description": "Successfully rated product",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Unauthorized. Please log in to rate a product."
@@ -301,10 +335,16 @@
         ],
         "responses": {
           "200": {
-            "description": "Successfully retrieved cart items"
+            "description": "Successfully retrieved cart items",
+            "content": {
+              "application/json": {}
+            }
           },
           "204": {
-            "description": "Cart is empty"
+            "description": "Cart is empty",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Unauthorized. Please log in to view cart items."
@@ -320,29 +360,31 @@
             "JWT": {}
           }
         ],
-        "parameters": [
-          {
-            "in": "body",
-            "name": "body",
-            "description": "Product details",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "productId": {
-                  "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "number"
+                  }
                 },
-                "quantity": {
-                  "type": "number",
-                  "minimum": 1
-                }
-              },
-              "required": ["productId", "quantity"]
+                "required": ["productId", "quantity"]
+              }
             }
           }
-        ],
+        },
         "responses": {
           "201": {
-            "description": "Product added to cart successfully"
+            "description": "Product added to cart successfully",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Unauthorized. Please log in to add a product to the cart."
@@ -369,12 +411,17 @@
             "in": "path",
             "description": "ID of the product",
             "required": true,
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Product deleted from cart successfully"
+            "description": "Product deleted from cart successfully",
+            "content": {
+              "application/json": {}
+            }
           },
           "401": {
             "description": "Unauthorized. Please log in to delete a product from the cart."
