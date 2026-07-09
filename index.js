@@ -1,6 +1,7 @@
 // global modules
 import express from "express";
 import dotenv from "dotenv";
+import cors from "cors";
 import cookieParser from "cookie-parser";
 import swagger from "swagger-ui-express";
 
@@ -16,6 +17,24 @@ import { jwtAuth } from "./src/middlewares/jwtAuth.middleware.js";
 import apiDocs from "./swagger.json" with { type: "json" };
 
 const app = express();
+
+// cors policy config using header
+// app.use((req, res, next) => {
+//   res.setHeader("Access-Control-Allow-Origin", "http://localhost:3000");
+//   res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE");
+//   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+//   if (req.method === "OPTIONS") return res.sendStatus(200);
+//   next();
+// });
+
+// cors policy using 3rd party package
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 
 // middleware
 app.use(express.json());
@@ -34,6 +53,15 @@ app.get("/", (req, res) => {
 
 // swagger docs
 app.use("/api-docs", swagger.serve, swagger.setup(apiDocs));
+
+// middleware for invalid routes
+app.use((req, res) => {
+  res
+    .status(404)
+    .end(
+      `Cannot find ${req.url}. Please check our API docs at localhost:5000/api-docs`,
+    );
+});
 
 // listen
 const PORT = 5000;
