@@ -1,6 +1,6 @@
 import { appendFile } from "node:fs/promises";
 
-export const logger = async (req, res, next) => {
+export const logger = (req, res, next) => {
   // start timer
   const start = Date.now();
 

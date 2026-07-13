@@ -13,10 +13,13 @@ import productRouter from "./src/features/product/product.routes.js";
 import userRouter from "./src/features/user/user.routes.js";
 import cartRouter from "./src/features/cart/cart.routes.js";
 import { jwtAuth } from "./src/middlewares/jwtAuth.middleware.js";
-import { logger } from "./src/middlewares/logger.middleware.js";
-// import { basicAuth } from "./src/middlewares/basicAuth.middleware.js";
+import winstonLogger from "./src/middlewares/winstonLogger.middleware.js";
 import apiDocs from "./swagger.json" with { type: "json" };
 
+// import { basicAuth } from "./src/middlewares/basicAuth.middleware.js";
+// import { logger } from "./src/middlewares/logger.middleware.js";
+
+// create express app
 const app = express();
 
 // cors policy config using header
@@ -41,7 +44,7 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use(logger);
+app.use(winstonLogger);
 
 // redirect to routers
 app.use("/api/users", userRouter);
