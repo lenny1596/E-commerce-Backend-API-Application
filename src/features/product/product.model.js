@@ -48,10 +48,10 @@ export default class ProductModel {
   static rate(userId, productId, rating) {
     // check if userId and productId are valid
     const user = UserModel.getUser(userId);
-    if (!user) return { success: false, error: "User not found" };
+    if (!user) throw new Error("User not found");
 
-    const product = ProductModel.get(productId);
-    if (!product) return { success: false, error: "Product not found" };
+    const product = this.get(productId);
+    if (!product) throw new Error("Product not found");
 
     // check if there is rating, else add new rating array and push rating
     if (!product.ratings) {
@@ -66,8 +66,6 @@ export default class ProductModel {
         product.ratings.push({ userId: userId, rating: rating });
       }
     }
-
-    return { success: true };
   }
 }
 

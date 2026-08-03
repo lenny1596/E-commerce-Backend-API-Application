@@ -47,11 +47,11 @@ export default class ProductController {
   rateProduct(req, res) {
     const userId = req.user.id;
     const { rating, productId } = req.body;
-    const result = ProductModel.rate(userId, productId, rating);
-    if (result.success) {
+    try {
+      ProductModel.rate(userId, productId, rating);
       return res.status(200).json({ message: "Successfully rated product" });
-    } else {
-      return res.status(400).json({ error: result.error });
+    } catch (error) {
+      return res.status(400).json({ error: error.message });
     }
   }
 
