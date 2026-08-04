@@ -1,6 +1,6 @@
 import winston from "winston";
 
-const logger = winston.createLogger({
+export const logger = winston.createLogger({
   level: "http",
   format: winston.format.combine(
     winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),

@@ -14,6 +14,7 @@ import userRouter from "./src/features/user/user.routes.js";
 import cartRouter from "./src/features/cart/cart.routes.js";
 import { jwtAuth } from "./src/middlewares/jwtAuth.middleware.js";
 import winstonLogger from "./src/middlewares/winstonLogger.middleware.js";
+import errorHandler from "./src/middlewares/errorhandler.middleware.js";
 import apiDocs from "./swagger.json" with { type: "json" };
 
 // import { basicAuth } from "./src/middlewares/basicAuth.middleware.js";
@@ -67,6 +68,8 @@ app.use((req, res) => {
       `Cannot find ${req.url}. Please check our API docs at localhost:5000/api-docs`,
     );
 });
+
+app.use(errorHandler);
 
 // listen
 const PORT = 5000;
