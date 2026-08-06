@@ -1,3 +1,4 @@
+import { ApplicationError } from "../errors/application.error.js";
 import { logger } from "../middlewares/winstonLogger.middleware.js";
 
 export default function errorHandler(err, req, res, next) {
@@ -5,6 +6,7 @@ export default function errorHandler(err, req, res, next) {
   let message = err.message || "Internal server error. Please try again.";
   const logMessage = `${req.method} ${req.url} ${statusCode} ${message}`;
 
+  // log the error
   if (statusCode >= 500) {
     logger.error(logMessage, { stack: err.stack });
   } else if (statusCode >= 400) {
@@ -14,7 +16,7 @@ export default function errorHandler(err, req, res, next) {
   }
 
   // in production, mask 500-level errors for users with a specific message
-  if (process.env.NODE_ENV === "production" && statusCode >= 500) {
+  if (process.env.NODE_ENV === "production" && statusCode >= 500 && !(err instanceof ApplicationError)) {
     message = "Internal server error. Please try again.";
   }
 

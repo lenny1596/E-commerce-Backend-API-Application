@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import UserModel from "../user/user.model.js";
+import { ApplicationError } from "../../errors/application.error.js";
 
 export default class ProductModel {
   constructor(name, description, imageUrl, category, sizes, price) {
@@ -48,10 +49,10 @@ export default class ProductModel {
   static rate(userId, productId, rating) {
     // check if userId and productId are valid
     const user = UserModel.getUser(userId);
-    if (!user) throw new Error("User not found");
+    if (!user) throw new ApplicationError("User not found", 404);
 
     const product = this.get(productId);
-    if (!product) throw new Error("Product not found");
+    if (!product) throw new ApplicationError("Product not found", 404);
 
     // check if there is rating, else add new rating array and push rating
     if (!product.ratings) {
