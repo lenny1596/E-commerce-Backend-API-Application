@@ -16,6 +16,7 @@ import { jwtAuth } from "./src/middlewares/jwtAuth.middleware.js";
 import winstonLogger from "./src/middlewares/winstonLogger.middleware.js";
 import errorHandler from "./src/middlewares/errorhandler.middleware.js";
 import apiDocs from "./swagger.json" with { type: "json" };
+import { connectToDB } from "./src/config/mongodb.js";
 
 // import { basicAuth } from "./src/middlewares/basicAuth.middleware.js";
 // import { logger } from "./src/middlewares/logger.middleware.js";
@@ -72,7 +73,11 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 // listen
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
+
+// start DB connection
+await connectToDB();
+
 app.listen(PORT, () => {
   console.log("Server is running on port:", PORT);
 });
