@@ -10,14 +10,13 @@ const router = express.Router();
 const controller = new UserController();
 
 // define routes
-router.post(
-  "/register",
-  validateRegister,
-  handleValidationErrors,
-  controller.register,
+router.post("/register", validateRegister, handleValidationErrors, (req, res) =>
+  controller.register(req, res),
 );
 
-router.post("/login", validateLogin, handleValidationErrors, controller.login);
+router.post("/login", validateLogin, handleValidationErrors, (req, res) =>
+  controller.login(req, res),
+);
 
 // export router
 export default router;

@@ -6,7 +6,6 @@ import jwt from "jsonwebtoken";
 import UserEntity from "./user.entity.js";
 import UserRepository from "./user.repository.js";
 import { ApplicationError } from "../../errors/application.error.js";
-import UserEntity from "./user.entity.js";
 
 export default class UserController {
   constructor() {
