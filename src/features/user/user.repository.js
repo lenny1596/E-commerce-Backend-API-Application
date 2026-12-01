@@ -1,8 +1,10 @@
 import { getDB } from "../../config/mongodb.js";
 
 export default class UserRepository {
-  constructor() {
-    this.collection = getDB().collection("users");
+  constructor() {}
+
+  get collection() {
+    return getDB().collection("users");
   }
 
   async findByEmail(email) {

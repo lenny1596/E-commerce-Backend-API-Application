@@ -1,22 +1,19 @@
 // global modules
+import "dotenv/config";
 import express from "express";
-import dotenv from "dotenv";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import swagger from "swagger-ui-express";
 
-// load environment variables
-dotenv.config();
-
 // local modules
-import productRouter from "./src/features/product/product.routes.js";
+import { connectToDB } from "./src/config/mongodb.js";
 import userRouter from "./src/features/user/user.routes.js";
+import productRouter from "./src/features/product/product.routes.js";
 import cartRouter from "./src/features/cart/cart.routes.js";
 import { jwtAuth } from "./src/middlewares/jwtAuth.middleware.js";
+import apiDocs from "./swagger.json" with { type: "json" };
 import winstonLogger from "./src/middlewares/winstonLogger.middleware.js";
 import errorHandler from "./src/middlewares/errorhandler.middleware.js";
-import apiDocs from "./swagger.json" with { type: "json" };
-import { connectToDB } from "./src/config/mongodb.js";
 
 // import { basicAuth } from "./src/middlewares/basicAuth.middleware.js";
 // import { logger } from "./src/middlewares/logger.middleware.js";
@@ -70,14 +67,16 @@ app.use((req, res) => {
     );
 });
 
+// app-level error handler
 app.use(errorHandler);
 
-// listen
+// port number
 const PORT = process.env.PORT || 5000;
 
 // start DB connection
 await connectToDB();
 
+// start app connection
 app.listen(PORT, () => {
   console.log("Server is running on port:", PORT);
 });

@@ -3,13 +3,12 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 // local modules
-import UserEntity from "./user.entity.js";
-import UserRepository from "./user.repository.js";
+import UserModel from "./user.model.js";
 import { ApplicationError } from "../../errors/application.error.js";
 
 export default class UserController {
-  constructor() {
-    this.userRepository = new UserRepository();
+  constructor({ userRepository } = {}) {
+    this.userRepository = userRepository;
   }
 
   // register
@@ -26,7 +25,7 @@ export default class UserController {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // shape the data using entity
-    const user = new UserEntity({ name, email, password: hashedPassword });
+    const user = new UserModel({ name, email, password: hashedPassword });
 
     // create user entry
     const result = await this.userRepository.create(user);
