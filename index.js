@@ -4,6 +4,7 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import swagger from "swagger-ui-express";
+import { join } from "node:path";
 
 // local modules
 import { connectToDB } from "./src/config/mongodb.js";
@@ -44,6 +45,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(winstonLogger);
+app.use("/uploads", express.static(join(process.cwd(), "uploads")));
 
 // redirect to routers
 app.use("/api/users", userRouter);

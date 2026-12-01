@@ -1,26 +1,29 @@
 import multer from "multer";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
 
-//* mime types
+// Absolute path to project-root uploads folder
+const UPLOAD_DIR = join(process.cwd(), "uploads");
+mkdirSync(UPLOAD_DIR, { recursive: true });
+
+// mime types
 const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"];
-
-//* max file size and files limit
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
-//* configure multer
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "./uploads/");
+    cb(null, UPLOAD_DIR);
   },
   filename: function (req, file, cb) {
     const safeName = file.originalname
-      .replace(/[^a-zA-Z0-9._-]/g, "_") //? replace invalid characters/whitespace with underscores
-      .replace(/\.\./g, ""); //? replace double dots with nothing to prevent path traversal attacks
+      .replace(/[^a-zA-Z0-9._-]/g, "_") // replace invalid characters/whitespace with underscores
+      .replace(/\.\./g, ""); // replace double dots with nothing to prevent path traversal attacks
 
-    cb(null, `${new Date().toISOString()}-${safeName}`);
+    cb(null, `${Date.now()}-${safeName}`);
   },
 });
 
-//* create file filter
+// create file filter
 const fileFilter = (req, file, cb) => {
   // checks if the file type is allowed
   if (ALLOWED_MIME_TYPES.includes(file.mimetype)) {
@@ -32,7 +35,7 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-//* export middleware
+// export middleware
 const upload = multer({
   storage,
   fileFilter,
