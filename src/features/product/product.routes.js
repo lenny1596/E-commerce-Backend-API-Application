@@ -5,6 +5,12 @@ import ProductController from "./product.controller.js";
 import fileUploadMiddleware from "../../middlewares/fileUpload.middleware.js";
 import ProductRepository from "./product.repository.js";
 import UserRepository from "../user/user.repository.js";
+import {
+  validateCreateProduct,
+  validateFilterProduct,
+  validateRateProduct,
+} from "./product.validation.js";
+import { handleValidationErrors } from "../../middlewares/validation.middleware.js";
 
 // 2. initialize express router
 const router = express.Router();
@@ -18,15 +24,27 @@ const controller = new ProductController({ productRepository, userRepository });
 
 // 3. define routes for (after) /api/products
 router.get("/", (req, res) => controller.getAllProducts(req, res));
-router.get("/filter", (req, res) => controller.filterProducts(req, res));
+
+router.get(
+  "/filter",
+  validateFilterProduct,
+  handleValidationErrors,
+  (req, res) => controller.filterProducts(req, res),
+);
 
 router.get("/:id", (req, res) => controller.getProduct(req, res));
 
-router.post("/", fileUploadMiddleware.single("image"), (req, res) =>
-  controller.createProduct(req, res),
+router.post(
+  "/",
+  fileUploadMiddleware.single("image"),
+  validateCreateProduct,
+  handleValidationErrors,
+  (req, res) => controller.createProduct(req, res),
 );
 
-router.post("/rate", (req, res) => controller.rateProduct(req, res));
+router.post("/rate", validateRateProduct, handleValidationErrors, (req, res) =>
+  controller.rateProduct(req, res),
+);
 
 // 4. export router
 export default router;
