@@ -25,21 +25,15 @@ export default class ProductRepository {
     return await this.collection.find(query).toArray();
   }
 
-  async addRating(productId, ratingDoc) {
+  async addOrUpdateRating(productId, userId, rating) {
+    await this.collection.updateOne(
+      { id: productId },
+      { $pull: { ratings: { userId } } },
+    );
+
     return await this.collection.findOneAndUpdate(
       { id: productId },
-      { $push: { ratings: ratingDoc } },
-      { returnDocument: "after" },
-    );
-  }
-
-  async updateRating(productId, userId, rating) {
-    return await this.collection.findOneAndUpdate(
-      {
-        id: productId,
-        "ratings.userId": userId,
-      },
-      { $set: { "ratings.$.rating": rating } },
+      { $push: { ratings: { userId, rating } } },
       { returnDocument: "after" },
     );
   }

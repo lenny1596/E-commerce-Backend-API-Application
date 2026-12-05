@@ -66,23 +66,11 @@ export default class ProductController {
     const product = await this.productRepository.findById(productId);
     if (!product) throw new ApplicationError("Product not found", 404);
 
-    // check if its already rated
-    const alreadyRated = product.ratings?.some((r) => r.userId === userId);
-
-    // if a rating exists then update it or add a new ratings array and push a rating into it
-    let result;
-    if (alreadyRated) {
-      result = await this.productRepository.updateRating(
-        productId,
-        userId,
-        rating,
-      );
-    } else {
-      result = await this.productRepository.addRating(productId, {
-        userId,
-        rating,
-      });
-    }
+    const result = await this.productRepository.addOrUpdateRating(
+      productId,
+      userId,
+      rating,
+    );
 
     if (result) {
       return res.status(200).json(result);
